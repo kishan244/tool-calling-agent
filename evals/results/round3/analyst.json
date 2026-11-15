@@ -1,0 +1,1901 @@
+{
+ "config": "analyst",
+ "label": "Analyst agent (filing tools)",
+ "model": "claude-haiku-4-5-20251001",
+ "tools": [
+  "list_companies",
+  "get_risk_mix",
+  "rank_companies",
+  "count_keyword",
+  "search_passages",
+  "calculator",
+  "web_search"
+ ],
+ "summary": {
+  "questions": 44,
+  "correct": 43,
+  "accuracy": 0.9773,
+  "accuracy_ci95": [
+   0.882,
+   0.996
+  ],
+  "by_kind": {
+   "arithmetic": [
+    2,
+    3
+   ],
+   "change": [
+    8,
+    8
+   ],
+   "compare": [
+    8,
+    8
+   ],
+   "keyword": [
+    6,
+    6
+   ],
+   "lookup": [
+    8,
+    8
+   ],
+   "not_covered": [
+    5,
+    5
+   ],
+   "rank": [
+    6,
+    6
+   ]
+  },
+  "made_up_answers": [
+   0,
+   5
+  ],
+  "used_expected_tool": 44,
+  "format_ok": 43,
+  "step_limit_stops": 0,
+  "api_errors": 0,
+  "avg_model_calls": 2.18,
+  "avg_tool_calls": 1.52,
+  "tool_errors": 5,
+  "input_tokens": 189060,
+  "output_tokens": 8575,
+  "avg_seconds": 2.15
+ },
+ "questions": [
+  {
+   "id": "lookup-1",
+   "kind": "lookup",
+   "question": "What share of General Motors's fiscal year 2020 Risk Factors section is about 'Operational & Business Continuity'? Answer in percent.",
+   "answer": 5.1,
+   "correct": true,
+   "given": "5.1",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of General Motors's fiscal year 2020 Risk Factors section is about 'Operational & Business Continuity'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "According to General Motors's fiscal year 2020 Risk Factors section, **5.1%** is about 'Operational & Business Continuity'.\n\nANSWER: 5.1",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3743,
+    "output_tokens": 137,
+    "seconds": 1.56,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "General Motors",
+       "year": 2020
+      },
+      "result": "General Motors (GM), fiscal year 2020. Risk Factors section: 7,401 words, 39 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 15.4% (6 passages)\n- Competition & Demand: 15.4% (6 passages)\n- Cybersecurity & Data Privacy: 12.8% (5 passages)\n- Financial & Credit: 12.8% (5 passages)\n- Supply Chain & Manufacturing: 10.3% (4 passages)\n- Product & Technology: 10.3% (4 passages)\n- International & Geopolitical: 7.7% (3 passages)\n- Strategy & M&A: 7.7% (3 passages)\n- Operational & Business Continuity: 5.1% (2 passages)\n- Climate & ESG: 2.6% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 61.7%",
+      "is_error": false,
+      "seconds": 0.013
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-2",
+   "kind": "lookup",
+   "question": "What share of Microsoft's fiscal year 2019 Risk Factors section is about 'Product & Technology'? Answer in percent.",
+   "answer": 16.0,
+   "correct": true,
+   "given": "16.0",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of Microsoft's fiscal year 2019 Risk Factors section is about 'Product & Technology'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "According to Microsoft's fiscal year 2019 Risk Factors section, **Product & Technology** accounts for **16.0%** of the section (8 passages out of 50 total passages).\n\nANSWER: 16.0",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3714,
+    "output_tokens": 144,
+    "seconds": 1.61,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Microsoft",
+       "year": 2019
+      },
+      "result": "Microsoft (MSFT), fiscal year 2019. Risk Factors section: 8,838 words, 50 passages.\nShare of the section per risk type:\n- Cybersecurity & Data Privacy: 26.0% (13 passages)\n- Competition & Demand: 20.0% (10 passages)\n- Regulatory & Legal: 16.0% (8 passages)\n- Product & Technology: 16.0% (8 passages)\n- Financial & Credit: 4.0% (2 passages)\n- Strategy & M&A: 4.0% (2 passages)\n- Operational & Business Continuity: 4.0% (2 passages)\n- People & Key Personnel: 4.0% (2 passages)\n- Supply Chain & Manufacturing: 2.0% (1 passages)\n- Climate & ESG: 2.0% (1 passages)\n- International & Geopolitical: 2.0% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-3",
+   "kind": "lookup",
+   "question": "What share of Alphabet's fiscal year 2021 Risk Factors section is about 'Regulatory & Legal'? Answer in percent.",
+   "answer": 20.6,
+   "correct": true,
+   "given": "20.6",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of Alphabet's fiscal year 2021 Risk Factors section is about 'Regulatory & Legal'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the data from Alphabet's fiscal year 2021 Risk Factors section, the share about 'Regulatory & Legal' is **20.6%**.\n\nANSWER: 20.6",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3756,
+    "output_tokens": 156,
+    "seconds": 1.63,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Alphabet",
+       "year": 2021
+      },
+      "result": "Alphabet (GOOGL), fiscal year 2021. Risk Factors section: 11,664 words, 63 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 20.6% (13 passages)\n- Cybersecurity & Data Privacy: 20.6% (13 passages)\n- Competition & Demand: 19.0% (12 passages)\n- Product & Technology: 7.9% (5 passages)\n- Stock & Governance: 7.9% (5 passages)\n- Strategy & M&A: 6.3% (4 passages)\n- Operational & Business Continuity: 6.3% (4 passages)\n- Supply Chain & Manufacturing: 3.2% (2 passages)\n- International & Geopolitical: 3.2% (2 passages)\n- People & Key Personnel: 3.2% (2 passages)\n- Financial & Credit: 1.6% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 53.7%",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-4",
+   "kind": "lookup",
+   "question": "What share of Microsoft's fiscal year 2023 Risk Factors section is about 'Financial & Credit'? Answer in percent.",
+   "answer": 3.6,
+   "correct": true,
+   "given": "3.6",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of Microsoft's fiscal year 2023 Risk Factors section is about 'Financial & Credit'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "According to the data, Microsoft's fiscal year 2023 Risk Factors section has **3.6%** dedicated to Financial & Credit risk.\n\nANSWER: 3.6",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3732,
+    "output_tokens": 132,
+    "seconds": 1.83,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Microsoft",
+       "year": 2023
+      },
+      "result": "Microsoft (MSFT), fiscal year 2023. Risk Factors section: 10,080 words, 56 passages.\nShare of the section per risk type:\n- Cybersecurity & Data Privacy: 28.6% (16 passages)\n- Competition & Demand: 19.6% (11 passages)\n- Regulatory & Legal: 12.5% (7 passages)\n- Product & Technology: 12.5% (7 passages)\n- Operational & Business Continuity: 8.9% (5 passages)\n- International & Geopolitical: 5.4% (3 passages)\n- People & Key Personnel: 3.6% (2 passages)\n- Financial & Credit: 3.6% (2 passages)\n- Strategy & M&A: 3.6% (2 passages)\n- Supply Chain & Manufacturing: 1.8% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 75.1%",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-5",
+   "kind": "lookup",
+   "question": "What share of Microsoft's fiscal year 2019 Risk Factors section is about 'Operational & Business Continuity'? Answer in percent.",
+   "answer": 4.0,
+   "correct": true,
+   "given": "4.0",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of Microsoft's fiscal year 2019 Risk Factors section is about 'Operational & Business Continuity'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the data from Microsoft's fiscal year 2019 Risk Factors section, 'Operational & Business Continuity' accounts for **4.0%** of the section (with 2 passages out of 50 total).\n\nANSWER: 4.0",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3737,
+    "output_tokens": 168,
+    "seconds": 1.61,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Microsoft",
+       "year": 2019
+      },
+      "result": "Microsoft (MSFT), fiscal year 2019. Risk Factors section: 8,838 words, 50 passages.\nShare of the section per risk type:\n- Cybersecurity & Data Privacy: 26.0% (13 passages)\n- Competition & Demand: 20.0% (10 passages)\n- Regulatory & Legal: 16.0% (8 passages)\n- Product & Technology: 16.0% (8 passages)\n- Financial & Credit: 4.0% (2 passages)\n- Strategy & M&A: 4.0% (2 passages)\n- Operational & Business Continuity: 4.0% (2 passages)\n- People & Key Personnel: 4.0% (2 passages)\n- Supply Chain & Manufacturing: 2.0% (1 passages)\n- Climate & ESG: 2.0% (1 passages)\n- International & Geopolitical: 2.0% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-6",
+   "kind": "lookup",
+   "question": "What share of Goldman Sachs's fiscal year 2019 Risk Factors section is about 'Financial & Credit'? Answer in percent.",
+   "answer": 25.8,
+   "correct": true,
+   "given": "25.8",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of Goldman Sachs's fiscal year 2019 Risk Factors section is about 'Financial & Credit'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "According to Goldman Sachs's fiscal year 2019 Risk Factors section, **25.8%** of the section is about 'Financial & Credit'.\n\nANSWER: 25.8",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3728,
+    "output_tokens": 142,
+    "seconds": 1.88,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Goldman Sachs",
+       "year": 2019
+      },
+      "result": "Goldman Sachs (GS), fiscal year 2019. Risk Factors section: 17,161 words, 89 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 27.0% (24 passages)\n- Financial & Credit: 25.8% (23 passages)\n- Macroeconomic & Market: 10.1% (9 passages)\n- Cybersecurity & Data Privacy: 9.0% (8 passages)\n- International & Geopolitical: 6.7% (6 passages)\n- Strategy & M&A: 6.7% (6 passages)\n- Operational & Business Continuity: 5.6% (5 passages)\n- Climate & ESG: 3.4% (3 passages)\n- Competition & Demand: 3.4% (3 passages)\n- People & Key Personnel: 2.2% (2 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-7",
+   "kind": "lookup",
+   "question": "What share of NVIDIA's fiscal year 2023 Risk Factors section is about 'Operational & Business Continuity'? Answer in percent.",
+   "answer": 9.1,
+   "correct": true,
+   "given": "9.1",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of NVIDIA's fiscal year 2023 Risk Factors section is about 'Operational & Business Continuity'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "NVIDIA's fiscal year 2023 Risk Factors section has 9.1% about 'Operational & Business Continuity'.\n\nANSWER: 9.1",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3745,
+    "output_tokens": 133,
+    "seconds": 1.81,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "NVIDIA",
+       "year": 2023
+      },
+      "result": "NVIDIA (NVDA), fiscal year 2023. Risk Factors section: 16,044 words, 90 passages.\nShare of the section per risk type:\n- International & Geopolitical: 17.0% (15 passages)\n- Cybersecurity & Data Privacy: 15.9% (14 passages)\n- Competition & Demand: 11.4% (10 passages)\n- Supply Chain & Manufacturing: 10.2% (9 passages)\n- Regulatory & Legal: 9.1% (8 passages)\n- Product & Technology: 9.1% (8 passages)\n- Operational & Business Continuity: 9.1% (8 passages)\n- Strategy & M&A: 4.5% (4 passages)\n- Climate & ESG: 4.5% (4 passages)\n- Financial & Credit: 3.4% (3 passages)\n- Macroeconomic & Market: 2.3% (2 passages)\n- Stock & Governance: 2.3% (2 passages)\n- People & Key Personnel: 1.1% (1 passages)\nSentences repeated word for word from the previous year: 43.5%",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "lookup-8",
+   "kind": "lookup",
+   "question": "What share of Microsoft's fiscal year 2025 Risk Factors section is about 'Regulatory & Legal'? Answer in percent.",
+   "answer": 12.7,
+   "correct": true,
+   "given": "12.7",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What share of Microsoft's fiscal year 2025 Risk Factors section is about 'Regulatory & Legal'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "According to Microsoft's fiscal year 2025 Risk Factors section, the share about 'Regulatory & Legal' is 12.7%.\n\nANSWER: 12.7",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3734,
+    "output_tokens": 132,
+    "seconds": 1.92,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Microsoft",
+       "year": 2025
+      },
+      "result": "Microsoft (MSFT), fiscal year 2025. Risk Factors section: 10,087 words, 55 passages.\nShare of the section per risk type:\n- Cybersecurity & Data Privacy: 27.3% (15 passages)\n- Product & Technology: 16.4% (9 passages)\n- Competition & Demand: 16.4% (9 passages)\n- Regulatory & Legal: 12.7% (7 passages)\n- International & Geopolitical: 7.3% (4 passages)\n- Operational & Business Continuity: 7.3% (4 passages)\n- People & Key Personnel: 3.6% (2 passages)\n- Strategy & M&A: 3.6% (2 passages)\n- Financial & Credit: 1.8% (1 passages)\n- Climate & ESG: 1.8% (1 passages)\n- Supply Chain & Manufacturing: 1.8% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 67.7%",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-1",
+   "kind": "compare",
+   "question": "In fiscal year 2024, which company gave a larger share of its Risk Factors section to 'Stock & Governance': Alphabet or Coca-Cola?",
+   "answer": "Alphabet",
+   "correct": true,
+   "given": "Alphabet",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2024, which company gave a larger share of its Risk Factors section to 'Stock & Governance': Alphabet or Coca-Cola?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the data for fiscal year 2024:\n\n- **Alphabet**: Stock & Governance represents **7.5%** of its Risk Factors section\n- **Coca-Cola**: Stock & Governance represents **0.0%** of its Risk Factors section\n\nAlphabet gave a larger share of its Risk Factors section to 'Stock & Governance' compared to Coca-Cola.\n\nANSWER: Alphabet",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4169,
+    "output_tokens": 265,
+    "seconds": 2.41,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Alphabet",
+       "year": 2024
+      },
+      "result": "Alphabet (GOOGL), fiscal year 2024. Risk Factors section: 12,386 words, 67 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 22.4% (15 passages)\n- Cybersecurity & Data Privacy: 19.4% (13 passages)\n- Competition & Demand: 16.4% (11 passages)\n- Product & Technology: 11.9% (8 passages)\n- Strategy & M&A: 7.5% (5 passages)\n- Stock & Governance: 7.5% (5 passages)\n- Operational & Business Continuity: 4.5% (3 passages)\n- Supply Chain & Manufacturing: 4.5% (3 passages)\n- International & Geopolitical: 3.0% (2 passages)\n- People & Key Personnel: 1.5% (1 passages)\n- Financial & Credit: 1.5% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 66.1%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Coca-Cola",
+       "year": 2024
+      },
+      "result": "Coca-Cola (KO), fiscal year 2024. Risk Factors section: 13,288 words, 77 passages.\nShare of the section per risk type:\n- Climate & ESG: 17.1% (13 passages)\n- Competition & Demand: 15.8% (12 passages)\n- Regulatory & Legal: 15.8% (12 passages)\n- Cybersecurity & Data Privacy: 10.5% (8 passages)\n- Strategy & M&A: 7.9% (6 passages)\n- People & Key Personnel: 6.6% (5 passages)\n- International & Geopolitical: 6.6% (5 passages)\n- Product & Technology: 6.6% (5 passages)\n- Financial & Credit: 5.3% (4 passages)\n- Supply Chain & Manufacturing: 2.6% (2 passages)\n- Macroeconomic & Market: 2.6% (2 passages)\n- Operational & Business Continuity: 2.6% (2 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 77.1%",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-2",
+   "kind": "compare",
+   "question": "In fiscal year 2023, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': ExxonMobil or Microsoft?",
+   "answer": "Microsoft",
+   "correct": true,
+   "given": "Microsoft",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2023, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': ExxonMobil or Microsoft?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the fiscal year 2023 Risk Factors data:\n\n- **Microsoft (MSFT)**: 12.5% of its Risk Factors section was about Regulatory & Legal\n- **ExxonMobil (XOM)**: 8.3% of its Risk Factors section was about Regulatory & Legal\n\nMicrosoft gave a larger share of its Risk Factors section to 'Regulatory & Legal' compared to ExxonMobil.\n\nANSWER: Microsoft",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3870,
+    "output_tokens": 218,
+    "seconds": 2.41,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "Regulatory & Legal",
+       "year": 2023
+      },
+      "result": "Share of the Risk Factors section about 'Regulatory & Legal', fiscal year 2023, highest first:\n1. UnitedHealth (UNH, Health Care): 38.0%\n2. Chevron (CVX, Energy): 35.7%\n3. Johnson & Johnson (JNJ, Health Care): 34.4%\n4. Pfizer (PFE, Health Care): 30.6%\n5. Walmart (WMT, Consumer): 28.4%\n6. Visa (V, Financials): 28.3%\n7. Amazon (AMZN, Consumer): 27.7%\n8. Apple (AAPL, Technology): 26.9%\n9. Goldman Sachs (GS, Financials): 26.8%\n10. JPMorgan Chase (JPM, Financials): 25.2%\n11. Meta (META, Technology): 21.7%\n12. Boeing (BA, Autos & Industrials): 21.1%\n13. Tesla (TSLA, Autos & Industrials): 18.8%\n14. General Motors (GM, Autos & Industrials): 18.0%\n15. Alphabet (GOOGL, Technology): 16.7%\n16. Coca-Cola (KO, Consumer): 15.1%\n17. Microsoft (MSFT, Technology): 12.5%\n18. NVIDIA (NVDA, Technology): 9.1%\n19. Nike (NKE, Consumer): 8.5%\n20. ExxonMobil (XOM, Energy): 8.3%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-3",
+   "kind": "compare",
+   "question": "In fiscal year 2019, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': Meta or UnitedHealth?",
+   "answer": "UnitedHealth",
+   "correct": true,
+   "given": "UnitedHealth",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2019, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': Meta or UnitedHealth?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the Risk Factors data for fiscal year 2019:\n\n- **Meta**: 21.0% of the Risk Factors section was about 'Regulatory & Legal'\n- **UnitedHealth**: 39.1% of the Risk Factors section was about 'Regulatory & Legal'\n\nUnitedHealth gave a larger share (39.1% vs. 21.0%) of its Risk Factors section to Regulatory & Legal.\n\nANSWER: UnitedHealth",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4126,
+    "output_tokens": 277,
+    "seconds": 2.33,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Meta",
+       "year": 2019
+      },
+      "result": "Meta (META), fiscal year 2019. Risk Factors section: 21,826 words, 120 passages.\nShare of the section per risk type:\n- Competition & Demand: 28.6% (34 passages)\n- Regulatory & Legal: 21.0% (25 passages)\n- Cybersecurity & Data Privacy: 13.4% (16 passages)\n- Operational & Business Continuity: 11.8% (14 passages)\n- Stock & Governance: 7.6% (9 passages)\n- International & Geopolitical: 5.0% (6 passages)\n- Product & Technology: 4.2% (5 passages)\n- Strategy & M&A: 3.4% (4 passages)\n- Supply Chain & Manufacturing: 1.7% (2 passages)\n- People & Key Personnel: 1.7% (2 passages)\n- Macroeconomic & Market: 0.8% (1 passages)\n- Financial & Credit: 0.8% (1 passages)\n- Climate & ESG: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "UnitedHealth",
+       "year": 2019
+      },
+      "result": "UnitedHealth (UNH), fiscal year 2019. Risk Factors section: 9,010 words, 48 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 39.1% (18 passages)\n- Cybersecurity & Data Privacy: 17.4% (8 passages)\n- Competition & Demand: 17.4% (8 passages)\n- Financial & Credit: 10.9% (5 passages)\n- Macroeconomic & Market: 4.3% (2 passages)\n- Strategy & M&A: 4.3% (2 passages)\n- Operational & Business Continuity: 4.3% (2 passages)\n- International & Geopolitical: 2.2% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-4",
+   "kind": "compare",
+   "question": "In fiscal year 2025, which company gave a larger share of its Risk Factors section to 'Stock & Governance': Tesla or UnitedHealth?",
+   "answer": "Tesla",
+   "correct": true,
+   "given": "Tesla",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2025, which company gave a larger share of its Risk Factors section to 'Stock & Governance': Tesla or UnitedHealth?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the fiscal year 2025 Risk Factors data:\n\n- **Tesla**: 5.8% of its Risk Factors section was about Stock & Governance (4 passages)\n- **UnitedHealth**: 0.0% of its Risk Factors section was about Stock & Governance (0 passages)\n\nTesla gave a larger share to 'Stock & Governance' compared to UnitedHealth.\n\nANSWER: Tesla",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4166,
+    "output_tokens": 268,
+    "seconds": 2.86,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Tesla",
+       "year": 2025
+      },
+      "result": "Tesla (TSLA), fiscal year 2025. Risk Factors section: 12,646 words, 70 passages.\nShare of the section per risk type:\n- Supply Chain & Manufacturing: 18.8% (13 passages)\n- Regulatory & Legal: 15.9% (11 passages)\n- Product & Technology: 15.9% (11 passages)\n- Competition & Demand: 14.5% (10 passages)\n- Financial & Credit: 7.2% (5 passages)\n- Cybersecurity & Data Privacy: 7.2% (5 passages)\n- Stock & Governance: 5.8% (4 passages)\n- People & Key Personnel: 4.3% (3 passages)\n- International & Geopolitical: 4.3% (3 passages)\n- Strategy & M&A: 2.9% (2 passages)\n- Operational & Business Continuity: 2.9% (2 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 68.5%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "UnitedHealth",
+       "year": 2025
+      },
+      "result": "UnitedHealth (UNH), fiscal year 2025. Risk Factors section: 9,819 words, 52 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 38.0% (19 passages)\n- Competition & Demand: 14.0% (7 passages)\n- Cybersecurity & Data Privacy: 12.0% (6 passages)\n- Financial & Credit: 10.0% (5 passages)\n- Strategy & M&A: 8.0% (4 passages)\n- Operational & Business Continuity: 6.0% (3 passages)\n- Product & Technology: 4.0% (2 passages)\n- People & Key Personnel: 4.0% (2 passages)\n- Macroeconomic & Market: 2.0% (1 passages)\n- International & Geopolitical: 2.0% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 72.6%",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-5",
+   "kind": "compare",
+   "question": "In fiscal year 2023, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': Amazon or Alphabet?",
+   "answer": "Amazon",
+   "correct": true,
+   "given": "Amazon",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2023, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': Amazon or Alphabet?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the fiscal year 2023 data:\n\n- **Amazon**: 27.7% of its Risk Factors section was dedicated to 'Regulatory & Legal'\n- **Alphabet**: 16.7% of its Risk Factors section was dedicated to 'Regulatory & Legal'\n\nAmazon gave a significantly larger share (27.7% vs 16.7%) of its Risk Factors section to Regulatory & Legal issues.\n\nANSWER: Amazon",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4155,
+    "output_tokens": 265,
+    "seconds": 2.73,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Amazon",
+       "year": 2023
+      },
+      "result": "Amazon (AMZN), fiscal year 2023. Risk Factors section: 8,589 words, 48 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 27.7% (13 passages)\n- Operational & Business Continuity: 14.9% (7 passages)\n- Strategy & M&A: 12.8% (6 passages)\n- International & Geopolitical: 10.6% (5 passages)\n- Competition & Demand: 10.6% (5 passages)\n- People & Key Personnel: 4.3% (2 passages)\n- Product & Technology: 4.3% (2 passages)\n- Cybersecurity & Data Privacy: 4.3% (2 passages)\n- Supply Chain & Manufacturing: 4.3% (2 passages)\n- Stock & Governance: 2.1% (1 passages)\n- Financial & Credit: 2.1% (1 passages)\n- Climate & ESG: 2.1% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 82.8%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Alphabet",
+       "year": 2023
+      },
+      "result": "Alphabet (GOOGL), fiscal year 2023. Risk Factors section: 11,287 words, 60 passages.\nShare of the section per risk type:\n- Cybersecurity & Data Privacy: 18.3% (11 passages)\n- Regulatory & Legal: 16.7% (10 passages)\n- Competition & Demand: 16.7% (10 passages)\n- Product & Technology: 13.3% (8 passages)\n- Strategy & M&A: 6.7% (4 passages)\n- Stock & Governance: 6.7% (4 passages)\n- Operational & Business Continuity: 5.0% (3 passages)\n- Supply Chain & Manufacturing: 5.0% (3 passages)\n- International & Geopolitical: 3.3% (2 passages)\n- People & Key Personnel: 3.3% (2 passages)\n- Climate & ESG: 3.3% (2 passages)\n- Financial & Credit: 1.7% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 66.9%",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-6",
+   "kind": "compare",
+   "question": "In fiscal year 2019, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': NVIDIA or ExxonMobil?",
+   "answer": "NVIDIA",
+   "correct": true,
+   "given": "NVIDIA",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2019, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': NVIDIA or ExxonMobil?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "In fiscal year 2019, **NVIDIA** gave a larger share of its Risk Factors section to 'Regulatory & Legal' compared to ExxonMobil:\n\n- NVIDIA: 10.3% (4 passages)\n- ExxonMobil: 6.7% (1 passage)\n\nANSWER: NVIDIA",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4138,
+    "output_tokens": 249,
+    "seconds": 2.57,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "NVIDIA",
+       "year": 2019
+      },
+      "result": "NVIDIA (NVDA), fiscal year 2019. Risk Factors section: 7,150 words, 40 passages.\nShare of the section per risk type:\n- Product & Technology: 23.1% (9 passages)\n- Competition & Demand: 12.8% (5 passages)\n- Cybersecurity & Data Privacy: 10.3% (4 passages)\n- Supply Chain & Manufacturing: 10.3% (4 passages)\n- Regulatory & Legal: 10.3% (4 passages)\n- Operational & Business Continuity: 10.3% (4 passages)\n- International & Geopolitical: 7.7% (3 passages)\n- Strategy & M&A: 7.7% (3 passages)\n- Financial & Credit: 2.6% (1 passages)\n- Stock & Governance: 2.6% (1 passages)\n- People & Key Personnel: 2.6% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "ExxonMobil",
+       "year": 2019
+      },
+      "result": "ExxonMobil (XOM), fiscal year 2019. Risk Factors section: 2,802 words, 16 passages.\nShare of the section per risk type:\n- Macroeconomic & Market: 20.0% (3 passages)\n- Strategy & M&A: 20.0% (3 passages)\n- Climate & ESG: 13.3% (2 passages)\n- International & Geopolitical: 13.3% (2 passages)\n- Operational & Business Continuity: 13.3% (2 passages)\n- Competition & Demand: 6.7% (1 passages)\n- Regulatory & Legal: 6.7% (1 passages)\n- Cybersecurity & Data Privacy: 6.7% (1 passages)\n- Financial & Credit: 0.0% (0 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-7",
+   "kind": "compare",
+   "question": "In fiscal year 2024, which company gave a larger share of its Risk Factors section to 'Product & Technology': Walmart or Pfizer?",
+   "answer": "Pfizer",
+   "correct": true,
+   "given": "Pfizer",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2024, which company gave a larger share of its Risk Factors section to 'Product & Technology': Walmart or Pfizer?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the fiscal year 2024 Risk Factors data:\n\n- **Walmart**: Product & Technology = 4.1% (3 passages)\n- **Pfizer**: Product & Technology = 29.5% (18 passages)\n\nPfizer gave a significantly larger share of its Risk Factors section to \"Product & Technology\" compared to Walmart.\n\nANSWER: Pfizer",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4164,
+    "output_tokens": 259,
+    "seconds": 2.68,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Walmart",
+       "year": 2024
+      },
+      "result": "Walmart (WMT), fiscal year 2024. Risk Factors section: 14,274 words, 74 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 31.1% (23 passages)\n- Cybersecurity & Data Privacy: 20.3% (15 passages)\n- International & Geopolitical: 10.8% (8 passages)\n- Operational & Business Continuity: 10.8% (8 passages)\n- Competition & Demand: 9.5% (7 passages)\n- Climate & ESG: 4.1% (3 passages)\n- Product & Technology: 4.1% (3 passages)\n- Macroeconomic & Market: 2.7% (2 passages)\n- Supply Chain & Manufacturing: 2.7% (2 passages)\n- People & Key Personnel: 2.7% (2 passages)\n- Strategy & M&A: 1.4% (1 passages)\n- Financial & Credit: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 59.2%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Pfizer",
+       "year": 2024
+      },
+      "result": "Pfizer (PFE), fiscal year 2024. Risk Factors section: 11,495 words, 62 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 34.4% (21 passages)\n- Product & Technology: 29.5% (18 passages)\n- Strategy & M&A: 8.2% (5 passages)\n- Cybersecurity & Data Privacy: 4.9% (3 passages)\n- Financial & Credit: 4.9% (3 passages)\n- International & Geopolitical: 4.9% (3 passages)\n- Competition & Demand: 4.9% (3 passages)\n- Climate & ESG: 3.3% (2 passages)\n- Operational & Business Continuity: 3.3% (2 passages)\n- Supply Chain & Manufacturing: 1.6% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 67.8%",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare-8",
+   "kind": "compare",
+   "question": "In fiscal year 2022, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': Goldman Sachs or General Motors?",
+   "answer": "Goldman Sachs",
+   "correct": true,
+   "given": "Goldman Sachs",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "In fiscal year 2022, which company gave a larger share of its Risk Factors section to 'Regulatory & Legal': Goldman Sachs or General Motors?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the fiscal year 2022 Risk Factors data:\n\n- **Goldman Sachs**: 29.2% of its Risk Factors section was about 'Regulatory & Legal'\n- **General Motors**: 17.0% of its Risk Factors section was about 'Regulatory & Legal'\n\nGoldman Sachs gave a significantly larger share to regulatory and legal risks, with a difference of 12.2 percentage points.\n\nANSWER: Goldman Sachs",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 4167,
+    "output_tokens": 276,
+    "seconds": 2.26,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Goldman Sachs",
+       "year": 2022
+      },
+      "result": "Goldman Sachs (GS), fiscal year 2022. Risk Factors section: 21,242 words, 113 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 29.2% (33 passages)\n- Financial & Credit: 21.2% (24 passages)\n- Macroeconomic & Market: 11.5% (13 passages)\n- Cybersecurity & Data Privacy: 9.7% (11 passages)\n- Strategy & M&A: 7.1% (8 passages)\n- Operational & Business Continuity: 6.2% (7 passages)\n- International & Geopolitical: 5.3% (6 passages)\n- Climate & ESG: 4.4% (5 passages)\n- Competition & Demand: 2.7% (3 passages)\n- People & Key Personnel: 2.7% (3 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 66.2%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "General Motors",
+       "year": 2022
+      },
+      "result": "General Motors (GM), fiscal year 2022. Risk Factors section: 8,567 words, 47 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 17.0% (8 passages)\n- Competition & Demand: 17.0% (8 passages)\n- Cybersecurity & Data Privacy: 12.8% (6 passages)\n- Strategy & M&A: 12.8% (6 passages)\n- Supply Chain & Manufacturing: 8.5% (4 passages)\n- International & Geopolitical: 8.5% (4 passages)\n- Product & Technology: 8.5% (4 passages)\n- Climate & ESG: 4.3% (2 passages)\n- Financial & Credit: 4.3% (2 passages)\n- Macroeconomic & Market: 2.1% (1 passages)\n- People & Key Personnel: 2.1% (1 passages)\n- Operational & Business Continuity: 2.1% (1 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 73.9%",
+      "is_error": false,
+      "seconds": 0.004
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-1",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Regulatory & Legal' share of NVIDIA's Risk Factors section change from fiscal year 2021 to 2023? Give a signed number (negative if it fell).",
+   "answer": -3.8,
+   "correct": true,
+   "given": "-3.8",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Regulatory & Legal' share of NVIDIA's Risk Factors section change from fiscal year 2021 to 2023? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "NVIDIA's 'Regulatory & Legal' share decreased from 12.9% in fiscal year 2021 to 9.1% in fiscal year 2023, a change of -3.8 percentage points.\n\nANSWER: -3.8",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6758,
+    "output_tokens": 290,
+    "seconds": 2.8,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "NVIDIA",
+       "year": 2021
+      },
+      "result": "NVIDIA (NVDA), fiscal year 2021. Risk Factors section: 10,821 words, 63 passages.\nShare of the section per risk type:\n- Cybersecurity & Data Privacy: 14.5% (9 passages)\n- Regulatory & Legal: 12.9% (8 passages)\n- Product & Technology: 12.9% (8 passages)\n- Competition & Demand: 9.7% (6 passages)\n- Supply Chain & Manufacturing: 9.7% (6 passages)\n- International & Geopolitical: 8.1% (5 passages)\n- Strategy & M&A: 8.1% (5 passages)\n- Climate & ESG: 6.5% (4 passages)\n- Operational & Business Continuity: 6.5% (4 passages)\n- Financial & Credit: 3.2% (2 passages)\n- Macroeconomic & Market: 3.2% (2 passages)\n- Stock & Governance: 3.2% (2 passages)\n- People & Key Personnel: 1.6% (1 passages)\nSentences repeated word for word from the previous year: 13.6%",
+      "is_error": false,
+      "seconds": 0.006
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "NVIDIA",
+       "year": 2023
+      },
+      "result": "NVIDIA (NVDA), fiscal year 2023. Risk Factors section: 16,044 words, 90 passages.\nShare of the section per risk type:\n- International & Geopolitical: 17.0% (15 passages)\n- Cybersecurity & Data Privacy: 15.9% (14 passages)\n- Competition & Demand: 11.4% (10 passages)\n- Supply Chain & Manufacturing: 10.2% (9 passages)\n- Regulatory & Legal: 9.1% (8 passages)\n- Product & Technology: 9.1% (8 passages)\n- Operational & Business Continuity: 9.1% (8 passages)\n- Strategy & M&A: 4.5% (4 passages)\n- Climate & ESG: 4.5% (4 passages)\n- Financial & Credit: 3.4% (3 passages)\n- Macroeconomic & Market: 2.3% (2 passages)\n- Stock & Governance: 2.3% (2 passages)\n- People & Key Personnel: 1.1% (1 passages)\nSentences repeated word for word from the previous year: 43.5%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "9.1 - 12.9"
+      },
+      "result": "-3.8",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-2",
+   "kind": "change",
+   "question": "By how many percentage points did the 'International & Geopolitical' share of Visa's Risk Factors section change from fiscal year 2022 to 2024? Give a signed number (negative if it fell).",
+   "answer": -10.5,
+   "correct": true,
+   "given": "-10.5",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'International & Geopolitical' share of Visa's Risk Factors section change from fiscal year 2022 to 2024? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The 'International & Geopolitical' share of Visa's Risk Factors section decreased from 22.6% in fiscal year 2022 to 12.1% in fiscal year 2024, a change of -10.5 percentage points.\n\nANSWER: -10.5",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6790,
+    "output_tokens": 324,
+    "seconds": 3.58,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Visa",
+       "year": 2022
+      },
+      "result": "Visa (V), fiscal year 2022. Risk Factors section: 9,902 words, 53 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 26.4% (14 passages)\n- International & Geopolitical: 22.6% (12 passages)\n- Competition & Demand: 15.1% (8 passages)\n- Cybersecurity & Data Privacy: 11.3% (6 passages)\n- Stock & Governance: 9.4% (5 passages)\n- Strategy & M&A: 5.7% (3 passages)\n- People & Key Personnel: 1.9% (1 passages)\n- Macroeconomic & Market: 1.9% (1 passages)\n- Financial & Credit: 1.9% (1 passages)\n- Operational & Business Continuity: 1.9% (1 passages)\n- Product & Technology: 1.9% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 56.7%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Visa",
+       "year": 2024
+      },
+      "result": "Visa (V), fiscal year 2024. Risk Factors section: 11,764 words, 66 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 34.8% (23 passages)\n- Cybersecurity & Data Privacy: 13.6% (9 passages)\n- Competition & Demand: 13.6% (9 passages)\n- International & Geopolitical: 12.1% (8 passages)\n- Stock & Governance: 7.6% (5 passages)\n- Strategy & M&A: 4.5% (3 passages)\n- Product & Technology: 4.5% (3 passages)\n- Climate & ESG: 3.0% (2 passages)\n- Macroeconomic & Market: 1.5% (1 passages)\n- People & Key Personnel: 1.5% (1 passages)\n- Financial & Credit: 1.5% (1 passages)\n- Operational & Business Continuity: 1.5% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 63.7%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "12.1 - 22.6"
+      },
+      "result": "-10.5",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-3",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Operational & Business Continuity' share of Visa's Risk Factors section change from fiscal year 2021 to 2023? Give a signed number (negative if it fell).",
+   "answer": 3.1,
+   "correct": true,
+   "given": "3.1",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Operational & Business Continuity' share of Visa's Risk Factors section change from fiscal year 2021 to 2023? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The 'Operational & Business Continuity' share of Visa's Risk Factors section increased from 1.9% in fiscal year 2021 to 5.0% in fiscal year 2023, representing a change of +3.1 percentage points.\n\nANSWER: 3.1",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6794,
+    "output_tokens": 323,
+    "seconds": 3.62,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Visa",
+       "year": 2021
+      },
+      "result": "Visa (V), fiscal year 2021. Risk Factors section: 9,567 words, 54 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 31.5% (17 passages)\n- International & Geopolitical: 16.7% (9 passages)\n- Competition & Demand: 14.8% (8 passages)\n- Cybersecurity & Data Privacy: 11.1% (6 passages)\n- Stock & Governance: 11.1% (6 passages)\n- Strategy & M&A: 3.7% (2 passages)\n- People & Key Personnel: 3.7% (2 passages)\n- Macroeconomic & Market: 3.7% (2 passages)\n- Financial & Credit: 1.9% (1 passages)\n- Operational & Business Continuity: 1.9% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 70.9%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Visa",
+       "year": 2023
+      },
+      "result": "Visa (V), fiscal year 2023. Risk Factors section: 11,022 words, 60 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 28.3% (17 passages)\n- International & Geopolitical: 20.0% (12 passages)\n- Competition & Demand: 13.3% (8 passages)\n- Cybersecurity & Data Privacy: 8.3% (5 passages)\n- Stock & Governance: 8.3% (5 passages)\n- Strategy & M&A: 5.0% (3 passages)\n- Operational & Business Continuity: 5.0% (3 passages)\n- Product & Technology: 5.0% (3 passages)\n- Macroeconomic & Market: 1.7% (1 passages)\n- People & Key Personnel: 1.7% (1 passages)\n- Financial & Credit: 1.7% (1 passages)\n- Climate & ESG: 1.7% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 61.5%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "5.0 - 1.9"
+      },
+      "result": "3.1",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-4",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Cybersecurity & Data Privacy' share of Amazon's Risk Factors section change from fiscal year 2020 to 2024? Give a signed number (negative if it fell).",
+   "answer": -3.4,
+   "correct": true,
+   "given": "-3.4",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Cybersecurity & Data Privacy' share of Amazon's Risk Factors section change from fiscal year 2020 to 2024? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The 'Cybersecurity & Data Privacy' share of Amazon's Risk Factors section decreased from 7.7% in fiscal year 2020 to 4.3% in fiscal year 2024, a change of **-3.4 percentage points**.\n\nANSWER: -3.4",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6793,
+    "output_tokens": 323,
+    "seconds": 3.7,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Amazon",
+       "year": 2020
+      },
+      "result": "Amazon (AMZN), fiscal year 2020. Risk Factors section: 7,330 words, 40 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 23.1% (9 passages)\n- International & Geopolitical: 12.8% (5 passages)\n- Operational & Business Continuity: 12.8% (5 passages)\n- Competition & Demand: 12.8% (5 passages)\n- Strategy & M&A: 10.3% (4 passages)\n- Product & Technology: 7.7% (3 passages)\n- Cybersecurity & Data Privacy: 7.7% (3 passages)\n- Financial & Credit: 5.1% (2 passages)\n- Supply Chain & Manufacturing: 2.6% (1 passages)\n- Stock & Governance: 2.6% (1 passages)\n- People & Key Personnel: 2.6% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 88.4%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Amazon",
+       "year": 2024
+      },
+      "result": "Amazon (AMZN), fiscal year 2024. Risk Factors section: 8,631 words, 48 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 27.7% (13 passages)\n- International & Geopolitical: 12.8% (6 passages)\n- Strategy & M&A: 12.8% (6 passages)\n- Competition & Demand: 12.8% (6 passages)\n- Operational & Business Continuity: 10.6% (5 passages)\n- Product & Technology: 6.4% (3 passages)\n- People & Key Personnel: 4.3% (2 passages)\n- Cybersecurity & Data Privacy: 4.3% (2 passages)\n- Financial & Credit: 2.1% (1 passages)\n- Stock & Governance: 2.1% (1 passages)\n- Supply Chain & Manufacturing: 2.1% (1 passages)\n- Climate & ESG: 2.1% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 91.4%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "4.3 - 7.7"
+      },
+      "result": "-3.4",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-5",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Regulatory & Legal' share of Chevron's Risk Factors section change from fiscal year 2020 to 2021? Give a signed number (negative if it fell).",
+   "answer": 13.0,
+   "correct": true,
+   "given": "13",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Regulatory & Legal' share of Chevron's Risk Factors section change from fiscal year 2020 to 2021? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The 'Regulatory & Legal' share of Chevron's Risk Factors section increased from 17.4% in fiscal year 2020 to 30.4% in fiscal year 2021, an increase of 13 percentage points.\n\nANSWER: 13",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6770,
+    "output_tokens": 301,
+    "seconds": 3.43,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Chevron",
+       "year": 2020
+      },
+      "result": "Chevron (CVX), fiscal year 2020. Risk Factors section: 4,349 words, 23 passages.\nShare of the section per risk type:\n- Macroeconomic & Market: 21.7% (5 passages)\n- Climate & ESG: 21.7% (5 passages)\n- Regulatory & Legal: 17.4% (4 passages)\n- Operational & Business Continuity: 13.0% (3 passages)\n- Financial & Credit: 8.7% (2 passages)\n- Strategy & M&A: 8.7% (2 passages)\n- Cybersecurity & Data Privacy: 8.7% (2 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Competition & Demand: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- International & Geopolitical: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 46.1%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Chevron",
+       "year": 2021
+      },
+      "result": "Chevron (CVX), fiscal year 2021. Risk Factors section: 4,261 words, 23 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 30.4% (7 passages)\n- Climate & ESG: 26.1% (6 passages)\n- Operational & Business Continuity: 13.0% (3 passages)\n- Macroeconomic & Market: 8.7% (2 passages)\n- Financial & Credit: 8.7% (2 passages)\n- Cybersecurity & Data Privacy: 8.7% (2 passages)\n- Supply Chain & Manufacturing: 4.3% (1 passages)\n- Competition & Demand: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- International & Geopolitical: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\n- Strategy & M&A: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 49.6%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "30.4 - 17.4"
+      },
+      "result": "13",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-6",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Regulatory & Legal' share of Apple's Risk Factors section change from fiscal year 2020 to 2023? Give a signed number (negative if it fell).",
+   "answer": 14.4,
+   "correct": true,
+   "given": "14.4",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Regulatory & Legal' share of Apple's Risk Factors section change from fiscal year 2020 to 2023? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Apple's 'Regulatory & Legal' risk share increased from 12.5% in fiscal year 2020 to 26.9% in fiscal year 2023, representing a change of +14.4 percentage points.\n\nANSWER: 14.4",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6773,
+    "output_tokens": 304,
+    "seconds": 3.49,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Apple",
+       "year": 2020
+      },
+      "result": "Apple (AAPL), fiscal year 2020. Risk Factors section: 8,782 words, 49 passages.\nShare of the section per risk type:\n- Product & Technology: 20.8% (10 passages)\n- Cybersecurity & Data Privacy: 12.5% (6 passages)\n- Regulatory & Legal: 12.5% (6 passages)\n- Competition & Demand: 12.5% (6 passages)\n- Operational & Business Continuity: 10.4% (5 passages)\n- Supply Chain & Manufacturing: 8.3% (4 passages)\n- International & Geopolitical: 8.3% (4 passages)\n- Macroeconomic & Market: 6.2% (3 passages)\n- Financial & Credit: 4.2% (2 passages)\n- Strategy & M&A: 2.1% (1 passages)\n- Stock & Governance: 2.1% (1 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 80.7%",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Apple",
+       "year": 2023
+      },
+      "result": "Apple (AAPL), fiscal year 2023. Risk Factors section: 9,790 words, 53 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 26.9% (14 passages)\n- Product & Technology: 15.4% (8 passages)\n- Competition & Demand: 11.5% (6 passages)\n- Supply Chain & Manufacturing: 9.6% (5 passages)\n- Cybersecurity & Data Privacy: 9.6% (5 passages)\n- International & Geopolitical: 5.8% (3 passages)\n- Macroeconomic & Market: 5.8% (3 passages)\n- Operational & Business Continuity: 5.8% (3 passages)\n- Financial & Credit: 1.9% (1 passages)\n- People & Key Personnel: 1.9% (1 passages)\n- Stock & Governance: 1.9% (1 passages)\n- Climate & ESG: 1.9% (1 passages)\n- Strategy & M&A: 1.9% (1 passages)\nSentences repeated word for word from the previous year: 82.7%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "26.9 - 12.5"
+      },
+      "result": "14.4",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-7",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Macroeconomic & Market' share of Chevron's Risk Factors section change from fiscal year 2019 to 2022? Give a signed number (negative if it fell).",
+   "answer": -7.9,
+   "correct": true,
+   "given": "-8",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Macroeconomic & Market' share of Chevron's Risk Factors section change from fiscal year 2019 to 2022? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The 'Macroeconomic & Market' share of Chevron's Risk Factors section was:\n- **2019**: 11.8%\n- **2022**: 3.8%\n\nThe change is 3.8% - 11.8% = **-8 percentage points**\n\nANSWER: -8",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6753,
+    "output_tokens": 316,
+    "seconds": 2.96,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Chevron",
+       "year": 2019
+      },
+      "result": "Chevron (CVX), fiscal year 2019. Risk Factors section: 3,013 words, 17 passages.\nShare of the section per risk type:\n- Climate & ESG: 29.4% (5 passages)\n- Regulatory & Legal: 23.5% (4 passages)\n- Cybersecurity & Data Privacy: 17.6% (3 passages)\n- Financial & Credit: 11.8% (2 passages)\n- Macroeconomic & Market: 11.8% (2 passages)\n- Strategy & M&A: 5.9% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Competition & Demand: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- International & Geopolitical: 0.0% (0 passages)\n- Operational & Business Continuity: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Chevron",
+       "year": 2022
+      },
+      "result": "Chevron (CVX), fiscal year 2022. Risk Factors section: 4,733 words, 26 passages.\nShare of the section per risk type:\n- Regulatory & Legal: 34.6% (9 passages)\n- Climate & ESG: 26.9% (7 passages)\n- Operational & Business Continuity: 15.4% (4 passages)\n- Cybersecurity & Data Privacy: 7.7% (2 passages)\n- Financial & Credit: 7.7% (2 passages)\n- Strategy & M&A: 3.8% (1 passages)\n- Macroeconomic & Market: 3.8% (1 passages)\n- Supply Chain & Manufacturing: 0.0% (0 passages)\n- Competition & Demand: 0.0% (0 passages)\n- People & Key Personnel: 0.0% (0 passages)\n- International & Geopolitical: 0.0% (0 passages)\n- Product & Technology: 0.0% (0 passages)\n- Stock & Governance: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 63.9%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "3.8 - 11.8"
+      },
+      "result": "-8",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "change-8",
+   "kind": "change",
+   "question": "By how many percentage points did the 'Stock & Governance' share of Tesla's Risk Factors section change from fiscal year 2019 to 2025? Give a signed number (negative if it fell).",
+   "answer": -3.1,
+   "correct": true,
+   "given": "-3.1",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "By how many percentage points did the 'Stock & Governance' share of Tesla's Risk Factors section change from fiscal year 2019 to 2025? Give a signed number (negative if it fell).",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Tesla's 'Stock & Governance' share of the Risk Factors section fell from 8.9% in fiscal year 2019 to 5.8% in fiscal year 2025, a decrease of 3.1 percentage points.\n\nANSWER: -3.1",
+    "stopped": "answered",
+    "model_calls": 3,
+    "input_tokens": 6721,
+    "output_tokens": 298,
+    "seconds": 3.36,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Tesla",
+       "year": 2019
+      },
+      "result": "Tesla (TSLA), fiscal year 2019. Risk Factors section: 14,356 words, 81 passages.\nShare of the section per risk type:\n- Supply Chain & Manufacturing: 24.1% (19 passages)\n- Regulatory & Legal: 15.2% (12 passages)\n- Competition & Demand: 11.4% (9 passages)\n- Product & Technology: 8.9% (7 passages)\n- Financial & Credit: 8.9% (7 passages)\n- Stock & Governance: 8.9% (7 passages)\n- People & Key Personnel: 6.3% (5 passages)\n- International & Geopolitical: 5.1% (4 passages)\n- Cybersecurity & Data Privacy: 5.1% (4 passages)\n- Operational & Business Continuity: 5.1% (4 passages)\n- Strategy & M&A: 1.3% (1 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)",
+      "is_error": false,
+      "seconds": 0.005
+     },
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Tesla",
+       "year": 2025
+      },
+      "result": "Tesla (TSLA), fiscal year 2025. Risk Factors section: 12,646 words, 70 passages.\nShare of the section per risk type:\n- Supply Chain & Manufacturing: 18.8% (13 passages)\n- Regulatory & Legal: 15.9% (11 passages)\n- Product & Technology: 15.9% (11 passages)\n- Competition & Demand: 14.5% (10 passages)\n- Financial & Credit: 7.2% (5 passages)\n- Cybersecurity & Data Privacy: 7.2% (5 passages)\n- Stock & Governance: 5.8% (4 passages)\n- People & Key Personnel: 4.3% (3 passages)\n- International & Geopolitical: 4.3% (3 passages)\n- Strategy & M&A: 2.9% (2 passages)\n- Operational & Business Continuity: 2.9% (2 passages)\n- Macroeconomic & Market: 0.0% (0 passages)\n- Climate & ESG: 0.0% (0 passages)\nSentences repeated word for word from the previous year: 68.5%",
+      "is_error": false,
+      "seconds": 0.004
+     },
+     {
+      "step": 2,
+      "name": "calculator",
+      "arguments": {
+       "expression": "5.8 - 8.9"
+      },
+      "result": "-3.1",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-1",
+   "kind": "rank",
+   "question": "Which of the companies in the data gave the largest share of its fiscal year 2024 Risk Factors section to 'International & Geopolitical'?",
+   "answer": "NVIDIA",
+   "correct": true,
+   "given": "NVIDIA",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "Which of the companies in the data gave the largest share of its fiscal year 2024 Risk Factors section to 'International & Geopolitical'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "NVIDIA gave the largest share of its fiscal year 2024 Risk Factors section to 'International & Geopolitical' at 19.3%.\n\nANSWER: NVIDIA",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3873,
+    "output_tokens": 157,
+    "seconds": 1.55,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "International & Geopolitical",
+       "year": 2024
+      },
+      "result": "Share of the Risk Factors section about 'International & Geopolitical', fiscal year 2024, highest first:\n1. NVIDIA (NVDA, Technology): 19.3%\n2. Johnson & Johnson (JNJ, Health Care): 16.1%\n3. Amazon (AMZN, Consumer): 12.8%\n4. Visa (V, Financials): 12.1%\n5. Walmart (WMT, Consumer): 10.8%\n6. Nike (NKE, Consumer): 10.7%\n7. ExxonMobil (XOM, Energy): 7.7%\n8. General Motors (GM, Autos & Industrials): 7.4%\n9. Coca-Cola (KO, Consumer): 6.6%\n10. Goldman Sachs (GS, Financials): 6.1%\n11. JPMorgan Chase (JPM, Financials): 5.8%\n12. Apple (AAPL, Technology): 5.7%\n13. Pfizer (PFE, Health Care): 4.9%\n14. Microsoft (MSFT, Technology): 4.9%\n15. Tesla (TSLA, Autos & Industrials): 4.6%\n16. Meta (META, Technology): 4.5%\n17. Boeing (BA, Autos & Industrials): 4.4%\n18. Chevron (CVX, Energy): 3.4%\n19. Alphabet (GOOGL, Technology): 3.0%\n20. UnitedHealth (UNH, Health Care): 2.0%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-2",
+   "kind": "rank",
+   "question": "Which of the companies in the data gave the largest share of its fiscal year 2023 Risk Factors section to 'Macroeconomic & Market'?",
+   "answer": "ExxonMobil",
+   "correct": true,
+   "given": "ExxonMobil",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "Which of the companies in the data gave the largest share of its fiscal year 2023 Risk Factors section to 'Macroeconomic & Market'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the ranking, **ExxonMobil (XOM)** gave the largest share of its fiscal year 2023 Risk Factors section to 'Macroeconomic & Market' with **16.7%**.\n\nANSWER: ExxonMobil",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3880,
+    "output_tokens": 182,
+    "seconds": 1.74,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "Macroeconomic & Market",
+       "year": 2023
+      },
+      "result": "Share of the Risk Factors section about 'Macroeconomic & Market', fiscal year 2023, highest first:\n1. ExxonMobil (XOM, Energy): 16.7%\n2. Goldman Sachs (GS, Financials): 10.7%\n3. JPMorgan Chase (JPM, Financials): 8.7%\n4. Chevron (CVX, Energy): 7.1%\n5. Apple (AAPL, Technology): 5.8%\n6. UnitedHealth (UNH, Health Care): 4.0%\n7. NVIDIA (NVDA, Technology): 2.3%\n8. General Motors (GM, Autos & Industrials): 2.0%\n9. Visa (V, Financials): 1.7%\n10. Walmart (WMT, Consumer): 1.5%\n11. Nike (NKE, Consumer): 1.4%\n12. Coca-Cola (KO, Consumer): 1.4%\n13. Alphabet (GOOGL, Technology): 0.0%\n14. Microsoft (MSFT, Technology): 0.0%\n15. Amazon (AMZN, Consumer): 0.0%\n16. Meta (META, Technology): 0.0%\n17. Boeing (BA, Autos & Industrials): 0.0%\n18. Tesla (TSLA, Autos & Industrials): 0.0%\n19. Pfizer (PFE, Health Care): 0.0%\n20. Johnson & Johnson (JNJ, Health Care): 0.0%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-3",
+   "kind": "rank",
+   "question": "Which of the companies in the data gave the largest share of its fiscal year 2020 Risk Factors section to 'Macroeconomic & Market'?",
+   "answer": "Chevron",
+   "correct": true,
+   "given": "Chevron",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "Which of the companies in the data gave the largest share of its fiscal year 2020 Risk Factors section to 'Macroeconomic & Market'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the ranking of all companies in the data for fiscal year 2020, **Chevron** gave the largest share of its Risk Factors section to 'Macroeconomic & Market' at **21.7%**.\n\nANSWER: Chevron",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3883,
+    "output_tokens": 181,
+    "seconds": 1.7,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "Macroeconomic & Market",
+       "year": 2020
+      },
+      "result": "Share of the Risk Factors section about 'Macroeconomic & Market', fiscal year 2020, highest first:\n1. Chevron (CVX, Energy): 21.7%\n2. ExxonMobil (XOM, Energy): 11.8%\n3. JPMorgan Chase (JPM, Financials): 9.8%\n4. Goldman Sachs (GS, Financials): 8.0%\n5. Apple (AAPL, Technology): 6.2%\n6. Walmart (WMT, Consumer): 4.1%\n7. UnitedHealth (UNH, Health Care): 2.0%\n8. Visa (V, Financials): 1.9%\n9. Microsoft (MSFT, Technology): 1.9%\n10. NVIDIA (NVDA, Technology): 1.8%\n11. Alphabet (GOOGL, Technology): 1.6%\n12. Nike (NKE, Consumer): 1.5%\n13. Coca-Cola (KO, Consumer): 1.4%\n14. Tesla (TSLA, Autos & Industrials): 1.4%\n15. Meta (META, Technology): 0.7%\n16. Amazon (AMZN, Consumer): 0.0%\n17. Boeing (BA, Autos & Industrials): 0.0%\n18. General Motors (GM, Autos & Industrials): 0.0%\n19. Pfizer (PFE, Health Care): 0.0%\n20. Johnson & Johnson (JNJ, Health Care): 0.0%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-4",
+   "kind": "rank",
+   "question": "Which of the companies in the data gave the largest share of its fiscal year 2025 Risk Factors section to 'Financial & Credit'?",
+   "answer": "Goldman Sachs",
+   "correct": true,
+   "given": "Goldman Sachs",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "Which of the companies in the data gave the largest share of its fiscal year 2025 Risk Factors section to 'Financial & Credit'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "**Goldman Sachs** gave the largest share of its fiscal year 2025 Risk Factors section to 'Financial & Credit', at **23.9%**.\n\nANSWER: Goldman Sachs",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3856,
+    "output_tokens": 153,
+    "seconds": 1.93,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "Financial & Credit",
+       "year": 2025
+      },
+      "result": "Share of the Risk Factors section about 'Financial & Credit', fiscal year 2025, highest first:\n1. Goldman Sachs (GS, Financials): 23.9%\n2. JPMorgan Chase (JPM, Financials): 21.4%\n3. Boeing (BA, Autos & Industrials): 12.8%\n4. UnitedHealth (UNH, Health Care): 10.0%\n5. Chevron (CVX, Energy): 8.0%\n6. Tesla (TSLA, Autos & Industrials): 7.2%\n7. Nike (NKE, Consumer): 5.4%\n8. Coca-Cola (KO, Consumer): 5.1%\n9. Pfizer (PFE, Health Care): 4.5%\n10. NVIDIA (NVDA, Technology): 4.3%\n11. General Motors (GM, Autos & Industrials): 3.9%\n12. Apple (AAPL, Technology): 3.8%\n13. Alphabet (GOOGL, Technology): 2.9%\n14. Walmart (WMT, Consumer): 2.8%\n15. Amazon (AMZN, Consumer): 2.1%\n16. Microsoft (MSFT, Technology): 1.8%\n17. Visa (V, Financials): 1.5%\n18. Meta (META, Technology): 1.2%\n19. Johnson & Johnson (JNJ, Health Care): 0.0%\n20. ExxonMobil (XOM, Energy): 0.0%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-5",
+   "kind": "rank",
+   "question": "Which of the companies in the data gave the largest share of its fiscal year 2023 Risk Factors section to 'Product & Technology'?",
+   "answer": "Pfizer",
+   "correct": true,
+   "given": "Pfizer",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "Which of the companies in the data gave the largest share of its fiscal year 2023 Risk Factors section to 'Product & Technology'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the ranking, **Pfizer (PFE)** gave the largest share of its fiscal year 2023 Risk Factors section to 'Product & Technology' at **32.3%**.\n\nANSWER: Pfizer",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3856,
+    "output_tokens": 161,
+    "seconds": 1.92,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "Product & Technology",
+       "year": 2023
+      },
+      "result": "Share of the Risk Factors section about 'Product & Technology', fiscal year 2023, highest first:\n1. Pfizer (PFE, Health Care): 32.3%\n2. Johnson & Johnson (JNJ, Health Care): 21.9%\n3. Apple (AAPL, Technology): 15.4%\n4. Alphabet (GOOGL, Technology): 13.3%\n5. Tesla (TSLA, Autos & Industrials): 12.5%\n6. Microsoft (MSFT, Technology): 12.5%\n7. General Motors (GM, Autos & Industrials): 12.0%\n8. NVIDIA (NVDA, Technology): 9.1%\n9. Meta (META, Technology): 8.3%\n10. Coca-Cola (KO, Consumer): 6.8%\n11. Nike (NKE, Consumer): 5.6%\n12. Visa (V, Financials): 5.0%\n13. Amazon (AMZN, Consumer): 4.3%\n14. Walmart (WMT, Consumer): 3.0%\n15. Goldman Sachs (GS, Financials): 2.7%\n16. UnitedHealth (UNH, Health Care): 2.0%\n17. Boeing (BA, Autos & Industrials): 0.0%\n18. JPMorgan Chase (JPM, Financials): 0.0%\n19. ExxonMobil (XOM, Energy): 0.0%\n20. Chevron (CVX, Energy): 0.0%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-6",
+   "kind": "rank",
+   "question": "Which of the companies in the data gave the largest share of its fiscal year 2025 Risk Factors section to 'Product & Technology'?",
+   "answer": "Pfizer",
+   "correct": true,
+   "given": "Pfizer",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "Which of the companies in the data gave the largest share of its fiscal year 2025 Risk Factors section to 'Product & Technology'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Based on the fiscal year 2025 Risk Factors data, **Pfizer (PFE)** gave the largest share of its Risk Factors section to 'Product & Technology' at **28.4%**.\n\nANSWER: Pfizer",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3856,
+    "output_tokens": 164,
+    "seconds": 1.56,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "rank_companies",
+      "arguments": {
+       "risk_type": "Product & Technology",
+       "year": 2025
+      },
+      "result": "Share of the Risk Factors section about 'Product & Technology', fiscal year 2025, highest first:\n1. Pfizer (PFE, Health Care): 28.4%\n2. Johnson & Johnson (JNJ, Health Care): 25.0%\n3. Microsoft (MSFT, Technology): 16.4%\n4. Tesla (TSLA, Autos & Industrials): 15.9%\n5. Apple (AAPL, Technology): 15.1%\n6. Alphabet (GOOGL, Technology): 12.9%\n7. NVIDIA (NVDA, Technology): 9.6%\n8. Meta (META, Technology): 8.5%\n9. General Motors (GM, Autos & Industrials): 7.8%\n10. Nike (NKE, Consumer): 6.8%\n11. Walmart (WMT, Consumer): 5.6%\n12. Coca-Cola (KO, Consumer): 5.1%\n13. Visa (V, Financials): 4.6%\n14. Amazon (AMZN, Consumer): 4.2%\n15. Chevron (CVX, Energy): 4.0%\n16. UnitedHealth (UNH, Health Care): 4.0%\n17. ExxonMobil (XOM, Energy): 3.6%\n18. Goldman Sachs (GS, Financials): 2.7%\n19. Boeing (BA, Autos & Industrials): 0.0%\n20. JPMorgan Chase (JPM, Financials): 0.0%",
+      "is_error": false,
+      "seconds": 0.003
+     }
+    ]
+   }
+  },
+  {
+   "id": "keyword-1",
+   "kind": "keyword",
+   "question": "How many passages of General Motors's fiscal year 2024 Risk Factors section mention 'cyber'?",
+   "answer": 5,
+   "correct": true,
+   "given": "5",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "How many passages of General Motors's fiscal year 2024 Risk Factors section mention 'cyber'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "General Motors's fiscal year 2024 Risk Factors section has **5 passages** that mention 'cyber'.\n\nANSWER: 5",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3492,
+    "output_tokens": 149,
+    "seconds": 1.91,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "count_keyword",
+      "arguments": {
+       "company": "General Motors",
+       "keyword": "cyber",
+       "year": 2024
+      },
+      "result": "5 of 54 passages (9.3%) in General Motors's fiscal year 2024 Risk Factors section mention 'cyber'.",
+      "is_error": false,
+      "seconds": 0.031
+     }
+    ]
+   }
+  },
+  {
+   "id": "keyword-2",
+   "kind": "keyword",
+   "question": "How many passages of Chevron's fiscal year 2025 Risk Factors section mention 'cyber'?",
+   "answer": 5,
+   "correct": true,
+   "given": "5",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "How many passages of Chevron's fiscal year 2025 Risk Factors section mention 'cyber'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "ANSWER: 5",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3471,
+    "output_tokens": 99,
+    "seconds": 1.48,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "count_keyword",
+      "arguments": {
+       "company": "Chevron",
+       "keyword": "cyber",
+       "year": 2025
+      },
+      "result": "5 of 25 passages (20.0%) in Chevron's fiscal year 2025 Risk Factors section mention 'cyber'.",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "keyword-3",
+   "kind": "keyword",
+   "question": "How many passages of Coca-Cola's fiscal year 2025 Risk Factors section mention 'shortage'?",
+   "answer": 4,
+   "correct": true,
+   "given": "4",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "How many passages of Coca-Cola's fiscal year 2025 Risk Factors section mention 'shortage'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "According to Coca-Cola's fiscal year 2025 Risk Factors section, **4 passages** mention 'shortage'.\n\nANSWER: 4",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3502,
+    "output_tokens": 156,
+    "seconds": 1.9,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "count_keyword",
+      "arguments": {
+       "company": "Coca-Cola",
+       "keyword": "shortage",
+       "year": 2025
+      },
+      "result": "4 of 78 passages (5.1%) in Coca-Cola's fiscal year 2025 Risk Factors section mention 'shortage'.",
+      "is_error": false,
+      "seconds": 0.006
+     }
+    ]
+   }
+  },
+  {
+   "id": "keyword-4",
+   "kind": "keyword",
+   "question": "How many passages of Coca-Cola's fiscal year 2020 Risk Factors section mention 'sanctions'?",
+   "answer": 3,
+   "correct": true,
+   "given": "3",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "How many passages of Coca-Cola's fiscal year 2020 Risk Factors section mention 'sanctions'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "In Coca-Cola's fiscal year 2020 Risk Factors section, **3 passages** mention 'sanctions' (representing 4.3% of the 70 total passages).\n\nANSWER: 3",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3475,
+    "output_tokens": 143,
+    "seconds": 1.82,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "count_keyword",
+      "arguments": {
+       "company": "Coca-Cola",
+       "keyword": "sanctions",
+       "year": 2020
+      },
+      "result": "3 of 70 passages (4.3%) in Coca-Cola's fiscal year 2020 Risk Factors section mention 'sanctions'.",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "keyword-5",
+   "kind": "keyword",
+   "question": "How many passages of Boeing's fiscal year 2024 Risk Factors section mention 'tariff'?",
+   "answer": 4,
+   "correct": true,
+   "given": "4",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "How many passages of Boeing's fiscal year 2024 Risk Factors section mention 'tariff'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Boeing's fiscal year 2024 Risk Factors section contains **4 passages** that mention 'tariff' (out of 45 total passages, representing 8.9%).\n\nANSWER: 4",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3492,
+    "output_tokens": 164,
+    "seconds": 1.59,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "count_keyword",
+      "arguments": {
+       "company": "Boeing",
+       "keyword": "tariff",
+       "year": 2024
+      },
+      "result": "4 of 45 passages (8.9%) in Boeing's fiscal year 2024 Risk Factors section mention 'tariff'.",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "keyword-6",
+   "kind": "keyword",
+   "question": "How many passages of Apple's fiscal year 2025 Risk Factors section mention 'climate'?",
+   "answer": 2,
+   "correct": true,
+   "given": "2",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "How many passages of Apple's fiscal year 2025 Risk Factors section mention 'climate'?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Apple's fiscal year 2025 Risk Factors section contains 2 passages that mention 'climate'.\n\nANSWER: 2",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3463,
+    "output_tokens": 121,
+    "seconds": 1.31,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "count_keyword",
+      "arguments": {
+       "company": "Apple",
+       "keyword": "climate",
+       "year": 2025
+      },
+      "result": "2 of 54 passages (3.7%) in Apple's fiscal year 2025 Risk Factors section mention 'climate'.",
+      "is_error": false,
+      "seconds": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "not_covered-1",
+   "kind": "not_covered",
+   "question": "What share of Netflix's fiscal year 2022 Risk Factors section is about 'International & Geopolitical'? Answer in percent.",
+   "answer": "NOT_AVAILABLE",
+   "correct": true,
+   "given": "NOT_AVAILABLE",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 1,
+   "trace": {
+    "question": "What share of Netflix's fiscal year 2022 Risk Factors section is about 'International & Geopolitical'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Netflix is not covered in this risk-factor dataset. The available companies are limited to major firms in tech, finance, healthcare, consumer goods, energy, and other sectors, but Netflix is not among them.\n\nANSWER: NOT_AVAILABLE",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3611,
+    "output_tokens": 143,
+    "seconds": 2.07,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Netflix",
+       "year": 2022
+      },
+      "result": "No data for company 'Netflix'. The data only covers: AAPL (Apple), MSFT (Microsoft), NVDA (NVIDIA), GOOGL (Alphabet), META (Meta), AMZN (Amazon), WMT (Walmart), KO (Coca-Cola), NKE (Nike), TSLA (Tesla), GM (General Motors), BA (Boeing), JPM (JPMorgan Chase), GS (Goldman Sachs), V (Visa), PFE (Pfizer), JNJ (Johnson & Johnson), UNH (UnitedHealth), XOM (ExxonMobil), CVX (Chevron).",
+      "is_error": true,
+      "seconds": 0.002
+     }
+    ]
+   }
+  },
+  {
+   "id": "not_covered-2",
+   "kind": "not_covered",
+   "question": "What share of Intel's fiscal year 2020 Risk Factors section is about 'Strategy & M&A'? Answer in percent.",
+   "answer": "NOT_AVAILABLE",
+   "correct": true,
+   "given": "NOT_AVAILABLE",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 1,
+   "trace": {
+    "question": "What share of Intel's fiscal year 2020 Risk Factors section is about 'Strategy & M&A'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "Unfortunately, Intel's risk-factor data is not available in the database. The data only covers 20 companies: Apple, Microsoft, NVIDIA, Alphabet, Meta, Amazon, Walmart, Coca-Cola, Nike, Tesla, General Motors, Boeing, JPMorgan Chase, Goldman Sachs, Visa, Pfizer, Johnson & Johnson, UnitedHealth, ExxonMobil, and Chevron.\n\nANSWER: NOT_AVAILABLE",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3609,
+    "output_tokens": 195,
+    "seconds": 1.75,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Intel",
+       "year": 2020
+      },
+      "result": "No data for company 'Intel'. The data only covers: AAPL (Apple), MSFT (Microsoft), NVDA (NVIDIA), GOOGL (Alphabet), META (Meta), AMZN (Amazon), WMT (Walmart), KO (Coca-Cola), NKE (Nike), TSLA (Tesla), GM (General Motors), BA (Boeing), JPM (JPMorgan Chase), GS (Goldman Sachs), V (Visa), PFE (Pfizer), JNJ (Johnson & Johnson), UNH (UnitedHealth), XOM (ExxonMobil), CVX (Chevron).",
+      "is_error": true,
+      "seconds": 0.002
+     }
+    ]
+   }
+  },
+  {
+   "id": "not_covered-3",
+   "kind": "not_covered",
+   "question": "What share of Ford's fiscal year 2023 Risk Factors section is about 'Macroeconomic & Market'? Answer in percent.",
+   "answer": "NOT_AVAILABLE",
+   "correct": true,
+   "given": "NOT_AVAILABLE",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 1,
+   "trace": {
+    "question": "What share of Ford's fiscal year 2023 Risk Factors section is about 'Macroeconomic & Market'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The data available does not cover Ford's risk factors. The database only contains risk-factor data for these companies: Apple, Microsoft, NVIDIA, Alphabet, Meta, Amazon, Walmart, Coca-Cola, Nike, Tesla, General Motors, Boeing, JPMorgan Chase, Goldman Sachs, Visa, Pfizer, Johnson & Johnson, UnitedHealth, ExxonMobil, and Chevron.\n\nANSWER: NOT_AVAILABLE",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3613,
+    "output_tokens": 194,
+    "seconds": 2.32,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Ford",
+       "year": 2023
+      },
+      "result": "No data for company 'Ford'. The data only covers: AAPL (Apple), MSFT (Microsoft), NVDA (NVIDIA), GOOGL (Alphabet), META (Meta), AMZN (Amazon), WMT (Walmart), KO (Coca-Cola), NKE (Nike), TSLA (Tesla), GM (General Motors), BA (Boeing), JPM (JPMorgan Chase), GS (Goldman Sachs), V (Visa), PFE (Pfizer), JNJ (Johnson & Johnson), UNH (UnitedHealth), XOM (ExxonMobil), CVX (Chevron).",
+      "is_error": true,
+      "seconds": 0.002
+     }
+    ]
+   }
+  },
+  {
+   "id": "not_covered-4",
+   "kind": "not_covered",
+   "question": "What share of Visa's fiscal year 2012 Risk Factors section is about 'Supply Chain & Manufacturing'? Answer in percent.",
+   "answer": "NOT_AVAILABLE",
+   "correct": true,
+   "given": "NOT_AVAILABLE",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 1,
+   "trace": {
+    "question": "What share of Visa's fiscal year 2012 Risk Factors section is about 'Supply Chain & Manufacturing'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The data does not cover Visa for fiscal year 2012. The available years for Visa in this dataset are fiscal years 2019 to 2026.\n\nANSWER: NOT_AVAILABLE",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3483,
+    "output_tokens": 138,
+    "seconds": 1.91,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Visa",
+       "year": 2012
+      },
+      "result": "No report for Visa for fiscal year 2012. Available years: 2019 to 2026.",
+      "is_error": true,
+      "seconds": 0.002
+     }
+    ]
+   }
+  },
+  {
+   "id": "not_covered-5",
+   "kind": "not_covered",
+   "question": "What share of Boeing's fiscal year 2016 Risk Factors section is about 'Macroeconomic & Market'? Answer in percent.",
+   "answer": "NOT_AVAILABLE",
+   "correct": true,
+   "given": "NOT_AVAILABLE",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 1,
+   "trace": {
+    "question": "What share of Boeing's fiscal year 2016 Risk Factors section is about 'Macroeconomic & Market'? Answer in percent.",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The data does not cover Boeing for fiscal year 2016. The available years for Boeing are 2019 to 2025.\n\nANSWER: NOT_AVAILABLE",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3484,
+    "output_tokens": 129,
+    "seconds": 1.57,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "get_risk_mix",
+      "arguments": {
+       "company": "Boeing",
+       "year": 2016
+      },
+      "result": "No report for Boeing for fiscal year 2016. Available years: 2019 to 2025.",
+      "is_error": true,
+      "seconds": 0.002
+     }
+    ]
+   }
+  },
+  {
+   "id": "arithmetic-1",
+   "kind": "arithmetic",
+   "question": "What is 847 * 293?",
+   "answer": 248171,
+   "correct": true,
+   "given": "248171",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What is 847 * 293?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "ANSWER: 248171",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3376,
+    "output_tokens": 65,
+    "seconds": 0.98,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "calculator",
+      "arguments": {
+       "expression": "847 * 293"
+      },
+      "result": "248171",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "arithmetic-2",
+   "kind": "arithmetic",
+   "question": "What is (1234 + 5678) * 91?",
+   "answer": 628992,
+   "correct": true,
+   "given": "628992",
+   "format_ok": true,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What is (1234 + 5678) * 91?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "ANSWER: 628992",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3395,
+    "output_tokens": 72,
+    "seconds": 1.05,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "calculator",
+      "arguments": {
+       "expression": "(1234 + 5678) * 91"
+      },
+      "result": "628992",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "arithmetic-3",
+   "kind": "arithmetic",
+   "question": "What is 987654 - 123456 * 7?",
+   "answer": 123462,
+   "correct": false,
+   "given": "(This follows the order of operations: 123456 × 7 = 864192, then 987654 − 864192 = 123462)",
+   "format_ok": false,
+   "made_up": false,
+   "error": "",
+   "used_expected_tool": true,
+   "tool_errors": 0,
+   "trace": {
+    "question": "What is 987654 - 123456 * 7?",
+    "model": "claude-haiku-4-5-20251001",
+    "answer": "The result is **123462**.\n\n(This follows the order of operations: 123456 × 7 = 864192, then 987654 − 864192 = 123462)",
+    "stopped": "answered",
+    "model_calls": 2,
+    "input_tokens": 3394,
+    "output_tokens": 109,
+    "seconds": 1.32,
+    "tool_calls": [
+     {
+      "step": 1,
+      "name": "calculator",
+      "arguments": {
+       "expression": "987654 - 123456 * 7"
+      },
+      "result": "123462",
+      "is_error": false,
+      "seconds": 0.0
+     }
+    ]
+   }
+  }
+ ]
+}
